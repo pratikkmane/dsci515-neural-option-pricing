@@ -124,7 +124,7 @@ Done:
   4.6 percent) and the effect vanishes with data (250k: no change); (4) ridge, boosting and GP keep about 1 to 2 percent
   violating at any size (bias, not variance); (5) H2 holds for the base network only with noisy labels and small data (interior
   violations 0.9 percent at 2k, none at 50k or 250k; none at all with clean labels); (6) wide networks with noisy labels violate
-  much more (6 to 9 percent against 1.5); (7) H1 is true by construction and informative only under noise. H3 not tested yet.
+  much more (6 to 9 percent against 1.4); (7) H1 is true by construction and informative only under noise. H3 not tested yet.
 - Step 6 repairs: 48 runs (pointwise price net, 5,000 surfaces, 3 seeds, noise 0 and 2 percent; protocol docs/repairs.md, tables docs/repairs_results.md). No derivative-loss weight reached under 1 percent violating cells (6 percent against 9 for the control) although the density error fell from 0.30 to 0.07; the arbitrage penalty did (0.6 percent at weight 10) with a lower implied vol RMSE than the control and a slightly higher price RMSE. So H3 is not supported in this set-up, with the caveat that the penalty uses random points and the derivative loss only grid points. Descriptive, 3 seeds.
 - Step 7 demo: Gradio app in app/ (exact surface against grid network, ridge, price network and price network with the arbitrage penalty; density, violation maps, table, search for a breaking setting), numpy-only at run time, tested from the built bundle; deployed at huggingface.co/spaces/Solar-Prince/neural-option-pricing (ZeroGPU hardware, see docs/demo.md).
 Not done / not verified:
