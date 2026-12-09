@@ -40,7 +40,7 @@ We evaluate each separately. A convexity violation requires a butterfly price er
 
 The five varied parameters are the initial variance ξ₀, correlation ρ, volatility of variance σ, long-run variance θ and mean-reversion speed κ, within the ranges of the base code (ξ₀ 0.0001 to 0.04, ρ −0.95 to −0.1, σ 0.01 to 1, θ 0.01 to 0.2, κ 1 to 10). The spot is 1 and interest and dividend rates are zero. Prices come from the Lewis/Gatheral Fourier integral with a numerically stable characteristic function, adaptive integration ranges and implied-volatility inversion. The base grid has 11 strikes (0.5 to 1.5) and 8 maturities (0.1 to 2.0), 88 cells; a dense grid has 101 strikes and 20 maturities.
 
-Our solver agrees with a 30-digit cross-check to about 3×10⁻¹³ and with the released data to about 10⁻¹² at four maturities. At the other four maturities (0.1, 0.3, 0.9, 1.5) the released implied volatilities are slightly lower than exact ones (root mean square 5.9×10⁻⁴ at maturity 0.1); we did not find the cause, so we generate our own exact labels. A separate scalar implementation by a teammate disagrees with the vectorised solver away from the money at maturities of 0.6 and above; the vectorised one matches the released data and is the pricer of record.
+Our solver agrees with a 30-digit cross-check to about 3×10⁻¹³ and with the released data to about 10⁻¹² at four maturities. At the other four maturities (0.1, 0.3, 0.9, 1.5) the released implied volatilities are slightly lower than exact ones (root mean square 5.9×10⁻⁴ at maturity 0.1); we did not find the cause, so we generate our own exact labels. A separate scalar implementation in the repository (`src/heston_reference.py`) disagrees with the vectorised solver away from the money at maturities of 0.6 and above; the vectorised one matches the released data and is the pricer of record.
 
 ### 4.2 No-arbitrage conditions and the detector
 
@@ -93,7 +93,7 @@ Among 23 non-pointwise settings with an RMSE between 1.5 and 2.2 ×10⁻³, the 
 
 ### 6.3 Output representation
 
-At 10,000 surfaces, pointwise networks that output the call price have a price RMSE of only 0.27 to 1.34 ×10⁻³ yet violate the rules on 92.7% to 99.1% of surfaces, and 6.2% to 12.0% of their cells give prices that cannot be converted to an implied volatility (their implied-volatility RMSE is 22 to 44 ×10⁻³). Networks with an implied-volatility output violate on only 0.04% to 0.13% of base-grid surfaces (0.24% to 0.28% on the dense grid), with volatility RMSE 0.5 to 1.4 ×10⁻³. The squared price error is dominated by prices near the money and nearly ignores the tiny wing prices, where the shape is decided. The comparison is not capacity-matched (volatility networks are 128 wide and 4 deep, price networks 64 and 3, each with its own budget) and uses five seeds.
+At 10,000 surfaces, pointwise networks that output the call price have a price RMSE of only 0.27 to 1.34 ×10⁻³ yet violate the rules on 92.7% to 99.1% of surfaces, and 6.2% to 12.0% of their cells give prices that cannot be converted to an implied volatility (their implied-volatility RMSE is 22 to 44 ×10⁻³). Networks with an implied-volatility output violate on only 0.04% to 0.13% of base-grid surfaces (0.24% to 0.28% on the dense grid), with volatility RMSE 0.5 to 1.4 ×10⁻³. A likely reason, which we did not test directly, is that the squared price error is dominated by prices near the money and nearly ignores the tiny wing prices, where the shape is decided. The comparison is not capacity-matched (volatility networks are 128 wide and 4 deep, price networks 64 and 3, each with its own budget) and uses five seeds.
 
 ### 6.4 Label noise interacts with training size
 
@@ -143,7 +143,7 @@ No derivative-loss weight reaches the 1% target, whereas the penalty does at wei
 
 ## 7. Discussion
 
-The central result is that financial validity is a property of the whole predicted surface and not of a single average error. Three triggers make an accurate pricer break the rules: a training target that hides the wings (raw prices), noisy labels combined with too little data, and capacity beyond what the data support. Larger data removes the noise-induced failures but not the bias of misspecified baselines, and the penalty repairs the price network where grid-point derivative matching does not.
+The central result is that financial validity is a property of the whole predicted surface and not of a single average error. In our experiments three triggers made an accurate pricer break the rules: a training target that hides the wings (raw prices), noisy labels combined with too little data, and capacity beyond what the data support. Larger data removes the noise-induced failures but not the bias of misspecified baselines, and, in our design, the penalty repaired the price network where grid-point derivative matching did not.
 
 In Lipschitz terms, squared error controls how large an error is, not how fast it changes, while the rules depend on the change; the density is almost zero in the wings and at short maturities, so even small fast wiggles there violate convexity. This reading is consistent with every finding but remains an interpretation: we did not measure the Lipschitz constants of the errors.
 
