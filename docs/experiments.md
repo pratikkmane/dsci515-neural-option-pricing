@@ -181,8 +181,8 @@ of surfaces, its bias and variance terms are of similar size (1.2e-6 and 1.5e-6 
 lightly noisy labels (0 to 0.5 percent) there is **no violating interior surface** in any run (upper bound 0.005 percent per
 surface at 10 seeds), with violations confined to the boundary region (0.1 to 0.6 percent). Interior violations appear only at 2
 percent noise and small data: 0.91 percent at 2,000 surfaces and 0.16 percent at 10,000, and none at 50,000 or 250,000. The paired
-differences are positive (noise 2 percent minus 0 at n=2,000: +0.95 points [+0.23, +1.95]; 2,000 minus 50,000 at 2 percent noise:
-+0.93 points [+0.22, +2.01]), so there the violations rise as data shrink and noise grows, as H2 says. For ridge, boosting and
+differences are positive (noise 2 percent minus 0 at n=2,000: +0.93 points [+0.19, +1.89]; 2,000 minus 50,000 at 2 percent noise:
++0.92 points [+0.19, +1.90]), so there the violations rise as data shrink and noise grows, as H2 says. For ridge, boosting and
 the GP there are interior violations at every setting (ridge 0.4 to 0.7 percent at zero noise; GP and boosting similar, GP 30 to 35
 percent with noise). **Verdict:** for the base network H2 holds only when labels are noisy and data are scarce; with clean labels
 the criterion "refuted if violations appear only near the bounds" is met. **Variance and violations move together** (Spearman
