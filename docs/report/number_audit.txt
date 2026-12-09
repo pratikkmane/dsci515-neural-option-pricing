@@ -1,0 +1,111 @@
+RUNS: primary 482  repairs 48
+
+[accuracy vs consistency] settings with RMSE in [1.5e-3, 2.2e-3], not pointwise: 23; violating surfaces 0.2% to 9.4%
+
+[grid_net elu w30d3] n, noise, seeds, RMSE(1e-3), violating all, interior
+  n=   2000 noise=0.000 seeds=10 RMSE 1.65 [1.60,1.71] viol 0.31% [0.23,0.41] interior 0.00% boundary 0.47%
+  n=   2000 noise=0.020 seeds=10 RMSE 2.14 [2.09,2.20] viol 4.56% [2.85,6.79] interior 0.91% boundary 6.34%
+  n=  10000 noise=0.000 seeds=10 RMSE 1.07 [0.99,1.16] viol 0.12% [0.08,0.17] interior 0.00% boundary 0.18%
+  n=  10000 noise=0.020 seeds=10 RMSE 1.52 [1.47,1.58] viol 1.45% [0.68,2.29] interior 0.16% boundary 2.08%
+  n=  50000 noise=0.000 seeds=10 RMSE 0.80 [0.77,0.84] viol 0.10% [0.06,0.14] interior 0.00% boundary 0.15%
+  n=  50000 noise=0.020 seeds=10 RMSE 1.12 [1.08,1.18] viol 0.24% [0.16,0.33] interior 0.00% boundary 0.36%
+  n= 250000 noise=0.000 seeds=5 RMSE 0.72 [0.69,0.74] viol 0.10% [0.06,0.14] interior 0.00% boundary 0.15%
+  n= 250000 noise=0.020 seeds=5 RMSE 0.88 [0.83,0.95] viol 0.14% [0.09,0.19] interior 0.00% boundary 0.20%
+
+[baselines at n=2000] violating surfaces, noise 0 and 2%
+  ridge_poly noise=0.00 seeds=10 viol 3.0% interior 0.7% RMSE 3.02e-3
+  ridge_poly noise=0.02 seeds=10 viol 23.2% interior 4.5% RMSE 3.78e-3
+  gradient_boosting noise=0.00 seeds=10 viol 2.1% interior 0.3% RMSE 5.09e-3
+  gradient_boosting noise=0.02 seeds=10 viol 7.3% interior 2.2% RMSE 5.29e-3
+  gaussian_process noise=0.00 seeds=3 viol 1.9% interior 0.4% RMSE 2.87e-3
+  gaussian_process noise=0.02 seeds=3 viol 27.5% interior 29.5% RMSE 3.93e-3
+
+[pointwise, n=10000]
+  iv    elu      noise=0.00 seeds=5 price RMSE 0.10e-3 IV RMSE 0.5e-3 viol 0.04% unusable 0.0% dense viol 0.24%
+  iv    elu      noise=0.02 seeds=5 price RMSE 0.15e-3 IV RMSE 0.8e-3 viol 0.07% unusable 0.0% dense viol 0.28%
+  iv    softplus noise=0.00 seeds=5 price RMSE 0.18e-3 IV RMSE 1.0e-3 viol 0.06% unusable 0.1% dense viol 0.28%
+  iv    softplus noise=0.02 seeds=5 price RMSE 0.25e-3 IV RMSE 1.4e-3 viol 0.13% unusable 0.1% dense viol 0.24%
+  price elu      noise=0.00 seeds=5 price RMSE 0.49e-3 IV RMSE 36.4e-3 viol 98.33% unusable 9.0% dense viol 100.00%
+  price elu      noise=0.02 seeds=5 price RMSE 0.74e-3 IV RMSE 38.9e-3 viol 97.56% unusable 10.4% dense viol 100.00%
+  price relu     noise=0.00 seeds=5 price RMSE 0.27e-3 IV RMSE 22.3e-3 viol 92.72% unusable 6.2% dense viol 100.00%
+  price relu     noise=0.02 seeds=5 price RMSE 0.46e-3 IV RMSE 31.3e-3 viol 94.67% unusable 6.5% dense viol 100.00%
+  price softplus noise=0.00 seeds=5 price RMSE 1.08e-3 IV RMSE 40.9e-3 viol 99.05% unusable 11.9% dense viol 100.00%
+  price softplus noise=0.02 seeds=5 price RMSE 1.34e-3 IV RMSE 43.7e-3 viol 99.06% unusable 12.0% dense viol 100.00%
+
+[capacity, n=10000, noise 2%]
+  grid_net elu w128d3    seeds=5 viol 6.1% [2.6,11.5] interior 2.8% RMSE 1.61e-3
+  grid_net elu w256d3    seeds=5 viol 9.4% [3.6,17.3] interior 4.6% RMSE 1.71e-3
+  grid_net elu w30d2     seeds=5 viol 0.6% [0.5,0.7] interior 0.0% RMSE 1.76e-3
+  grid_net elu w30d3     seeds=10 viol 1.4% [0.7,2.3] interior 0.2% RMSE 1.52e-3
+  grid_net elu w30d4     seeds=5 viol 1.7% [0.6,2.9] interior 0.1% RMSE 1.44e-3
+  grid_net elu w30d6     seeds=5 viol 2.2% [0.6,4.7] interior 0.7% RMSE 1.52e-3
+  grid_net elu w64d3     seeds=5 viol 2.6% [1.8,3.7] interior 0.3% RMSE 1.61e-3
+
+[H1 AUC] pointwise iv error, relative curvature error, primary difference [CI]
+  gaussian_process           n=  2000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  gaussian_process           n=  2000 noise=0.02 AUCpw 0.809 AUCrel 0.997 diff +0.188 [+0.133,+0.226]
+  gaussian_process           n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  gaussian_process           n= 10000 noise=0.02 AUCpw 0.835 AUCrel 0.996 diff +0.162 [+0.103,+0.204]
+  gradient_boosting          n=  2000 noise=0.00 AUCpw 0.997 AUCrel 0.999 diff +0.002 [+0.001,+0.002]
+  gradient_boosting          n=  2000 noise=0.02 AUCpw 0.703 AUCrel 0.998 diff +0.295 [+0.287,+0.303]
+  gradient_boosting          n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  gradient_boosting          n= 10000 noise=0.02 AUCpw 0.832 AUCrel 1.000 diff +0.168 [+0.154,+0.181]
+  grid_net elu w128d3        n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net elu w128d3        n= 10000 noise=0.02 AUCpw 0.914 AUCrel 1.000 diff +0.086 [+0.067,+0.109]
+  grid_net elu w256d3        n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net elu w256d3        n= 10000 noise=0.02 AUCpw 0.862 AUCrel 0.999 diff +0.137 [+0.090,+0.174]
+  grid_net elu w30d2         n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net elu w30d2         n= 10000 noise=0.02 AUCpw 0.946 AUCrel 1.000 diff +0.054 [+0.010,+0.099]
+  grid_net elu w30d3         n=  2000 noise=0.00 AUCpw 0.996 AUCrel 1.000 diff +0.003 [+0.001,+0.009]
+  grid_net elu w30d3         n=  2000 noise=0.02 AUCpw 0.843 AUCrel 0.999 diff +0.156 [+0.131,+0.185]
+  grid_net elu w30d3         n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net elu w30d3         n= 10000 noise=0.02 AUCpw 0.920 AUCrel 1.000 diff +0.080 [+0.057,+0.107]
+  grid_net elu w30d4         n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net elu w30d4         n= 10000 noise=0.02 AUCpw 0.918 AUCrel 1.000 diff +0.082 [+0.059,+0.102]
+  grid_net elu w30d6         n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net elu w30d6         n= 10000 noise=0.02 AUCpw 0.929 AUCrel 1.000 diff +0.071 [+0.051,+0.087]
+  grid_net elu w64d3         n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net elu w64d3         n= 10000 noise=0.02 AUCpw 0.879 AUCrel 1.000 diff +0.121 [+0.085,+0.157]
+  grid_net relu w30d3        n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  grid_net relu w30d3        n= 10000 noise=0.02 AUCpw 0.854 AUCrel 1.000 diff +0.146 [+0.096,+0.189]
+  grid_net softplus w30d3    n= 10000 noise=0.00 AUCpw 1.000 AUCrel 1.000 diff +0.000 [+0.000,+0.000]
+  grid_net softplus w30d3    n= 10000 noise=0.02 AUCpw 0.949 AUCrel 1.000 diff +0.051 [+0.034,+0.072]
+  pointwise iv elu w128d4    n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  pointwise iv elu w128d4    n= 10000 noise=0.02 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  pointwise iv softplus w128d4 n= 10000 noise=0.00 AUCpw nan AUCrel nan diff +nan [+nan,+nan]
+  pointwise iv softplus w128d4 n= 10000 noise=0.02 AUCpw 0.997 AUCrel 1.000 diff +0.003 [+0.003,+0.003]
+  pointwise price elu w64d3  n= 10000 noise=0.00 AUCpw 0.982 AUCrel 0.993 diff +0.011 [+0.003,+0.018]
+  pointwise price elu w64d3  n= 10000 noise=0.02 AUCpw 0.976 AUCrel 0.990 diff +0.014 [+0.007,+0.022]
+  pointwise price relu w64d3 n= 10000 noise=0.00 AUCpw 0.971 AUCrel 0.992 diff +0.021 [+0.018,+0.025]
+  pointwise price relu w64d3 n= 10000 noise=0.02 AUCpw 0.966 AUCrel 0.990 diff +0.023 [+0.020,+0.026]
+  pointwise price softplus w64d3 n= 10000 noise=0.00 AUCpw 0.983 AUCrel 0.977 diff -0.007 [-0.010,-0.003]
+  pointwise price softplus w64d3 n= 10000 noise=0.02 AUCpw 0.980 AUCrel 0.972 diff -0.008 [-0.012,-0.004]
+  ridge_poly                 n=  2000 noise=0.00 AUCpw 0.997 AUCrel 1.000 diff +0.002 [+0.002,+0.003]
+  ridge_poly                 n=  2000 noise=0.02 AUCpw 0.856 AUCrel 0.997 diff +0.141 [+0.134,+0.147]
+  ridge_poly                 n= 10000 noise=0.00 AUCpw 0.998 AUCrel 1.000 diff +0.001 [+0.001,+0.002]
+  ridge_poly                 n= 10000 noise=0.02 AUCpw 0.919 AUCrel 0.999 diff +0.080 [+0.078,+0.082]
+
+[H2 paired contrasts, grid_net w30d3]
+  noise 0.02 minus noise 0 at n=2000 (10 shared seeds): +0.93 points [+0.19, +1.89]
+  noise 0.02 minus noise 0 at n=10000 (10 shared seeds): +0.16 points [+0.01, +0.40]
+  n=2000 minus n=50000 at noise 0.02 (10 shared seeds): +0.92 points [+0.19, +1.90]
+
+[reproduction] RMSE iv 0.000930, mean rel 0.182%, max rel 18.06%, n_train 10200, n_test 1800
+
+[repairs summary.csv] method, weight, noise, violating cells dense, IV RMSE, price RMSE
+  arbitrage penalty  w=1      noise=0.00 viol 2.722% [2.391,2.996] IV 3.71 price 2.23e-3 density_err 0.283
+  arbitrage penalty  w=10     noise=0.00 viol 0.576% [0.451,0.668] IV 3.36 price 2.62e-3 density_err 0.300
+  arbitrage penalty  w=100    noise=0.00 viol 0.153% [0.109,0.207] IV 4.15 price 3.47e-3 density_err 0.338
+  arbitrage penalty  w=1000   noise=0.00 viol 0.022% [0.016,0.028] IV 4.57 price 4.87e-3 density_err 0.363
+  derivative loss    w=0.1    noise=0.00 viol 5.882% [5.721,6.103] IV 4.56 price 1.50e-3 density_err 0.149
+  derivative loss    w=1      noise=0.00 viol 6.025% [5.660,6.638] IV 4.23 price 1.54e-3 density_err 0.069
+  slope loss         w=1      noise=0.00 viol 4.685% [4.381,5.002] IV 4.24 price 1.40e-3 density_err 0.175
+  squared error      w=0      noise=0.00 viol 8.575% [5.741,11.539] IV 5.27 price 2.27e-3 density_err 0.299
+  arbitrage penalty  w=1      noise=0.02 viol 1.977% [1.816,2.248] IV 3.64 price 2.67e-3 density_err 0.300
+  arbitrage penalty  w=10     noise=0.02 viol 0.357% [0.292,0.451] IV 3.40 price 2.97e-3 density_err 0.311
+  arbitrage penalty  w=100    noise=0.02 viol 0.086% [0.069,0.116] IV 3.92 price 3.85e-3 density_err 0.349
+  arbitrage penalty  w=1000   noise=0.02 viol 0.013% [0.008,0.016] IV 4.96 price 5.10e-3 density_err 0.369
+  derivative loss    w=0.1    noise=0.02 viol 6.006% [5.602,6.580] IV 4.45 price 1.76e-3 density_err 0.125
+  derivative loss    w=1      noise=0.02 viol 6.286% [5.030,7.311] IV 4.61 price 1.81e-3 density_err 0.068
+  slope loss         w=1      noise=0.02 viol 4.706% [4.304,5.184] IV 4.30 price 1.65e-3 density_err 0.180
+  squared error      w=0      noise=0.02 viol 9.197% [5.461,11.292] IV 5.63 price 2.67e-3 density_err 0.322
