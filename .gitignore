@@ -13,3 +13,13 @@ results/runs/*.npz
 results/runs/*.tmp
 results/repairs/runs/*.npz
 dist/
+
+# LaTeX build files
+docs/report/acl/*.aux
+docs/report/acl/*.log
+docs/report/acl/*.bbl
+docs/report/acl/*.blg
+docs/report/acl/*.out
+docs/report/acl/main.pdf
+docs/report/acl/report_acl*.pdf
+docs/report/acl/authors.flag
