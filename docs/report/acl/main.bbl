@@ -1,0 +1,44 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ackerer et~al.(2020)Ackerer, Tagasovska, and Vatter}]{ackerer2020}
+D.~Ackerer, N.~Tagasovska, and T.~Vatter. 2020.
+\newblock Deep smoothing of the implied volatility surface.
+\newblock \emph{Advances in Neural Information Processing Systems}, 33.
+\newblock ArXiv:1906.05065.
+
+\bibitem[{Carr and Madan(2005)}]{carr2005}
+P.~Carr and D.~B. Madan. 2005.
+\newblock A note on sufficient conditions for no arbitrage.
+\newblock \emph{Finance Research Letters}, 2(3):125--130.
+
+\bibitem[{Heston(1993)}]{heston1993}
+S.~L. Heston. 1993.
+\newblock A closed-form solution for options with stochastic volatility with
+  applications to bond and currency options.
+\newblock \emph{The Review of Financial Studies}, 6(2):327--343.
+
+\bibitem[{Horvath et~al.(2021)Horvath, Muguruza, and Tomas}]{horvath2021}
+B.~Horvath, A.~Muguruza, and M.~Tomas. 2021.
+\newblock Deep learning volatility.
+\newblock \emph{Quantitative Finance}, 21(1):11--27.
+\newblock ArXiv:1901.09647.
+
+\bibitem[{Huge and Savine(2020)}]{huge2020}
+B.~Huge and A.~Savine. 2020.
+\newblock Differential machine learning.
+\newblock ArXiv:2005.02347 (preprint).
+
+\bibitem[{Itkin(2019)}]{itkin2019}
+A.~Itkin. 2019.
+\newblock Deep learning calibration of option pricing models: some pitfalls and
+  solutions.
+\newblock ArXiv:1906.03507 (preprint).
+
+\bibitem[{Ruf and Wang(2020)}]{ruf2020}
+J.~Ruf and W.~Wang. 2020.
+\newblock Neural networks for option pricing and hedging: a literature review.
+\newblock \emph{Journal of Computational Finance}.
+\newblock DOI 10.21314/JCF.2020.390.
+
+\end{thebibliography}
