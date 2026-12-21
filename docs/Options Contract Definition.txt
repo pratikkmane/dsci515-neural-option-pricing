@@ -1,0 +1,28 @@
+Option :- 
+
+A contract that gives its buyer the right to buy or sell an underlying asset at a specified price on or before a specified date. Option price agreed to buy today is called Strike
+
+- Asset could be a stock, ETF, index, currency, commodity, or futures contract.
+
+- Heston = calculator with five settings. Change the settings, and it gives a different estimated option price. Its calculations are useful, but slow
+
+- Try many different Heston settings, over and over, to find the settings that best match real market prices. That repeated work is called calibration
+
+-  Heston model is a stochastic volatility model that extends the Black-Scholes framework by treating an asset's volatility as a random, time-varying process rather than a fixed constant
+
+- Think of Heston as the answer key and the network as a student:
+1. Heston calculates prices for different settings.
+2. Neural Network studies those examples and learns to imitate Heston.
+3. Neural Network gets new settings.
+4. Checks: How close were its prices to Heston’s? And did the prices still follow the rules?
+
+- Network can be off in two ways:
+1. Price error: its answer is a little too high or low.
+2. Shape error: its prices bend in the wrong way across strikes.
+
+
+Crux -> Heston is a slower calculator for option prices. Our neural network learns to imitate it so it can calculate faster. Our team checks whether the network’s prices are both close to Heston’s answers and shaped in a way that follows financial rules.
+
+Then we test what predicts rule breaks, whether fewer or noisier training examples make them more likely, and whether derivative training or a penalty can reduce them without hurting accuracy too much.
+
+That is the project: speed up pricing, check that the shortcut still behaves sensibly, and find out what helps when it doesn’t.
